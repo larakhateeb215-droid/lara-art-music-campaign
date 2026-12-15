@@ -1,196 +1,249 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>لارا — مرشحة لجنة الفن والموسيقى | البرلمان الطلابي</title>
-<meta name="description" content="صفحة حملة انتخابية مدرسية للارا من الصف الثامن، مرشحة لجنة الفن والموسيقى في البرلمان الطلابي. فيها كلمة الحملة وثلاثة محاور، وزر لدعم الحملة، وحائط للمواهب والأفكار، وبطاقة بها رمز QR. بألوان العنابي والعاجي والذهبي." />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>
-:root{--burgundy:#5b182d;--burgundy-dark:#3f0e1e;--burgundy-soft:#7c2440;--gold:#c89d54;--bg:#fbf6ef;--card:#fffdf9;--ink:#241419;--muted:#67535a;--border:#eadbc9;--soft:#fdf8f2;--tabs:#f4ebe0;--field:#fff;--field-border:#d9c5ae;--accent:#5b182d;--pill:#fff4e6;--btn2:#f5ece1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1115;--card:#26181d;--ink:#f3e9ea;--muted:#c3aeb4;--border:#4a3138;--soft:#2e1d23;--tabs:#2e1d23;--field:#1f1316;--field-border:#5a3f47;--accent:#f0b9c9;--pill:#33232a;--btn2:#33232a}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1115;--card:#26181d;--ink:#f3e9ea;--muted:#c3aeb4;--border:#4a3138;--soft:#2e1d23;--tabs:#2e1d23;--field:#1f1316;--field-border:#5a3f47;--accent:#f0b9c9;--pill:#33232a;--btn2:#33232a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;min-height:100vh;padding-bottom:48px}
-.topbar{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
-.topbar-inner{max-width:920px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand-mini{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--accent);font-size:.98rem}
-.brand-dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--burgundy),var(--gold))}
-.tabs{display:flex;gap:8px;background:var(--tabs);padding:4px;border-radius:999px;border:1px solid var(--border)}
-.tab-btn{border:none;background:transparent;color:var(--accent);font-family:inherit;font-weight:700;font-size:.9rem;padding:7px 16px;border-radius:999px;cursor:pointer}
-.tab-btn.active{background:var(--burgundy);color:#fff}
-.container{max-width:920px;margin:24px auto 0;padding:0 16px}
-.view{display:none}.view.active{display:block}
-.hero{background:linear-gradient(135deg,var(--burgundy-dark),var(--burgundy) 60%,var(--burgundy-soft));color:#fff;border-radius:26px;padding:34px 26px;border:1px solid rgba(200,157,84,.45);box-shadow:0 18px 40px rgba(63,14,30,.18)}
-.badge{display:inline-block;background:rgba(200,157,84,.22);border:1px solid rgba(235,199,134,.55);color:#f9dfb0;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:999px;margin-bottom:12px}
-.hero h1{font-size:clamp(1.65rem,4vw,2.35rem);font-weight:900;line-height:1.35;margin-bottom:10px}
-.hero-sub{color:#f3e6ea;font-weight:600}
-.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;margin-top:20px}
-.speech-text p{margin-bottom:12px;font-size:1.03rem}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
-.pillar{background:var(--soft);border:1px solid var(--border);border-top:4px solid var(--burgundy);border-radius:18px;padding:18px}
-.pillar-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--burgundy);color:#fff;font-weight:800;font-size:.85rem;margin-bottom:8px}
-.pillar h3{color:var(--accent);font-size:1.08rem;font-weight:800;margin-bottom:6px}
-.pillar p{color:var(--muted);font-size:.95rem;margin:0}
-.closing-box{margin-top:18px;padding:18px 20px;background:var(--soft);border-right:4px solid var(--gold);border-radius:14px}
-.slogan{font-family:'Aref Ruqaa',serif;font-size:1.45rem;color:var(--accent);margin-top:8px}
-.support-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.btn-primary{background:var(--burgundy);color:#fff;border:none;font-family:inherit;font-weight:800;font-size:.98rem;padding:11px 22px;border-radius:12px;cursor:pointer}
-.btn-primary:hover{background:var(--burgundy-soft)}
-.counter-pill{background:var(--pill);border:1px solid #e4caa3;color:var(--accent);font-weight:800;padding:8px 16px;border-radius:999px;font-size:.95rem}
-.section-title{font-size:1.2rem;font-weight:800;color:var(--accent);margin-bottom:12px}
-.wall-form{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;margin-bottom:16px}
-@media(max-width:680px){.wall-form{grid-template-columns:1fr}}
-input{width:100%;font-family:inherit;font-size:.95rem;padding:10px 13px;border-radius:11px;border:1px solid var(--field-border);background:var(--field);color:var(--ink)}
-input:focus{outline:2px solid var(--gold)}
-.empty-wall{text-align:center;padding:24px 14px;color:var(--muted);border:1px dashed var(--field-border);border-radius:14px;background:var(--soft);font-size:.95rem}
-.notes-list{display:grid;gap:10px}
-.note-item{background:var(--field);border:1px solid var(--border);border-right:4px solid var(--gold);border-radius:12px;padding:12px 14px}
-.note-author{font-weight:800;color:var(--accent);font-size:.92rem;margin-bottom:3px}
-.qr-card-wrap{display:flex;justify-content:center;margin-top:8px}
-.campaign-card{width:100%;max-width:440px;background:linear-gradient(165deg,var(--burgundy-dark),var(--burgundy) 58%,#6d1d37);color:#fff;border-radius:28px;padding:28px 24px;text-align:center;border:2px solid rgba(214,174,102,.65);box-shadow:0 22px 46px rgba(63,14,30,.24)}
-.card-tag{display:inline-block;background:rgba(251,246,239,.14);color:#f9e2b6;border:1px solid rgba(214,174,102,.5);border-radius:999px;padding:3px 14px;font-size:.82rem;font-weight:700;margin-bottom:10px}
-.card-name{font-size:1.7rem;font-weight:900;line-height:1.25}
-.card-role{color:#f3d9a6;font-weight:700;font-size:.98rem;margin:4px 0 16px}
-.qr-frame{background:#fffdf9;padding:16px;border-radius:20px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:16px}
-.qr-caption{color:#5b182d;font-weight:800;font-size:.85rem}
-.card-slogan{font-family:'Aref Ruqaa',serif;font-size:1.4rem;color:#fce5b8;margin-bottom:6px}
-.card-footer-note{font-size:.86rem;color:#f0dfe5}
-.qr-link-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.qr-link-row input{flex:1 1 240px}
-.status-msg{margin-top:8px;font-size:.88rem;color:var(--accent);font-weight:700}
-@media print{.topbar,.qr-controls{display:none!important}body{background:#fff}.container{margin:0;padding:0}.campaign-card{box-shadow:none;margin:20px auto}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لارا — لجنة الفن والموسيقى</title>
+  <style>
+    :root {
+      --bg: #180c12;
+      --card: #27131d;
+      --accent: #a6264c;
+      --accent-hover: #c4325e;
+      --text: #fff7fa;
+      --muted: #e0c3ce;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, var(--bg), #2e111e);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(166, 38, 76, 0.25);
+      border: 1px solid var(--accent);
+      color: #ffd6e2;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .ideas-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .ideas-list li {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-right: 4px solid var(--accent);
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    .saved-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .saved-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .status {
+      font-size: 0.9rem;
+      color: #ffd6e2;
+      min-height: 22px;
+    }
+  </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner">
-<div class="brand-mini"><span class="brand-dot"></span><span>لارا — الصف الثامن | لجنة الفن والموسيقى</span></div>
-<nav class="tabs">
-<button class="tab-btn active" onclick="switchView('campaign-view',this)">صفحة الحملة</button>
-<button class="tab-btn" onclick="switchView('qr-view',this)">بطاقة الـ QR</button>
-</nav></div></header>
+  <div class="container">
+    <header>
+      <div class="badge">برلمان الطلاب • الصف الثامن</div>
+      <h1>لارا — مرشحة لجنة الفن والموسيقى</h1>
+      <p class="subtitle">مساحة إبداعية لمشاركة أفكار الرسم، الموسيقى، والأنشطة المدرسية لكل الطلاب.</p>
+    </header>
 
-<main class="container">
-<section id="campaign-view" class="view active">
-<div class="hero">
-<span class="badge">البرلمان الطلابي • لجنة الفن والموسيقى</span>
-<h1>لأن الفن حياة.. انتخبوا مرشحة لجنة الفن والموسيقى</h1>
-<p class="hero-sub">لارا — الصف الثامن</p>
-</div>
+    <section class="section">
+      <h2>أفكار أولية للجنة</h2>
+      <ul class="ideas-list">
+        <li>جداريات فنية ولوحات صفية تشارك فيها مختلف الصفوف.</li>
+        <li>ورشات رسم وتلوين مبسطة للمبتدئين والمتقدمين.</li>
+        <li>فقرات موسيقية ومواهب طلابية في الفعاليات المدرسية.</li>
+      </ul>
+    </section>
 
-<div class="card speech-text">
-<p><strong>صباح الخير زميلاتي وصديقاتي،</strong></p>
-<p>المدرسة مش بس حصص وامتحانات، المدرسة هي المكان اللي بتكبر فيه مواهبنا وأفكارنا. وعشان هيك، ترشحت لـ <strong>لجنة الفن والموسيقى في البرلمان الطلابي</strong>، لأني مؤمنة إنو كل وحدة فينا عندها لمسة إبداع بتستاهل تنشاف وتنسمع.</p>
-<p>إذا أعطيتوني ثقتكم، رح نشتغل سوا على 3 شغلات أساسية وممتعة:</p>
-<div class="pillars">
-<div class="pillar"><span class="pillar-num">1</span><h3>ورشات إبداعية عملية</h3><p>رح نعمل ورشات لتعلّم الكروشيه، وورشات إعادة التدوير عشان نحول الأشياء البسيطة لتحف فنية بأيدينا.</p></div>
-<div class="pillar"><span class="pillar-num">2</span><h3>مساحة لمواهبكم</h3><p>رح ننظم معارض ومسابقات للرسم، الخط، والمواهب الموسيقية، عشان إبداعكم يظهر للكل.</p></div>
-<div class="pillar"><span class="pillar-num">3</span><h3>مدرستنا أجمل</h3><p>رح نطلق مبادرات فنية نزيّن فيها مدرستنا وساحاتها بلمساتنا وألواننا.</p></div>
-</div>
-<div class="closing-box">
-<p>صوتكم إلي هو دعم لكل موهبة، وخطوة لنخلي أيامنا الدراسية أحلى وأكثر حيوية.</p>
-<div class="slogan">لأن الفن حياة.. انتخبوا مرشحة لجنة الفن والموسيقى!</div>
-<p style="margin:6px 0 0"><strong>شكراً إلكم.</strong> — لارا (الصف الثامن)</p>
-</div>
-</div>
+    <section class="section">
+      <h2>شاركني فكرتك</h2>
+      <form id="ideaForm">
+        <input type="text" id="studentName" placeholder="اسمك أو صفك (اختياري)" />
+        <textarea id="ideaText" rows="3" placeholder="اكتب فكرتك الفنية أو الموسيقية هنا..." required></textarea>
+        <button type="submit">إضافة الفكرة</button>
+        <div class="status" id="statusMsg"></div>
+      </form>
+      <div id="savedIdeas"></div>
+    </section>
+  </div>
 
-<div class="card"><div class="support-bar">
-<div><div class="section-title" style="margin-bottom:2px">دعم الحملة</div><div style="color:var(--muted);font-size:.9rem">اضغطي لتسجيل دعمكِ للبرنامج الفني والموسيقي</div></div>
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-<span class="counter-pill" id="support-counter">الداعمون: 0</span>
-<button class="btn-primary" onclick="addSupport()">أدعم الحملة ✨</button>
-</div></div></div>
+  <script>
+    const STORAGE_KEY = "lara_art_music_ideas_v1";
+    const form = document.getElementById("ideaForm");
+    const nameInput = document.getElementById("studentName");
+    const ideaInput = document.getElementById("ideaText");
+    const statusMsg = document.getElementById("statusMsg");
+    const savedIdeasEl = document.getElementById("savedIdeas");
 
-<div class="card">
-<h2 class="section-title">حائط المواهب والأفكار</h2>
-<form class="wall-form" onsubmit="addIdea(event)">
-<input type="text" id="idea-name" placeholder="اسمكِ أو صفكِ" required />
-<input type="text" id="idea-text" placeholder="اكتبي موهبتكِ أو فكرتكِ للجنة..." required />
-<button type="submit" class="btn-primary">إضافة</button>
-</form>
-<div id="ideas-container" class="empty-wall">لا توجد مشاركات بعد — كوني أول من يشارك موهبته أو فكرته هنا.</div>
-</div>
-</section>
+    function loadIdeas() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
 
-<section id="qr-view" class="view">
-<div class="qr-card-wrap"><div class="campaign-card">
-<div class="card-tag">البرلمان الطلابي</div>
-<div class="card-name">لارا</div>
-<div class="card-role">الصف الثامن • مرشحة لجنة الفن والموسيقى</div>
-<div class="qr-frame"><div id="qrcode"></div><div class="qr-caption">امسحي الكود لقراءة برنامجي الانتخابي</div></div>
-<div class="card-slogan">لأن الفن حياة</div>
-<div class="card-footer-note">ورشات إبداعية • مساحة لمواهبكم • مدرستنا أجمل</div>
-</div></div>
+    function saveIdeas(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
 
-<div class="card qr-controls">
-<h2 class="section-title">رابط رمز الـ QR</h2>
-<p style="color:var(--muted);font-size:.93rem">الرمز مربوط تلقائياً برابط هذه الصفحة. وإذا بدكِ تغيّريه، الصقي رابطاً ثانياً هنا واضغطي <strong>تحديث الرمز</strong>.</p>
-<div class="qr-link-row">
-<input type="url" id="qr-url-input" placeholder="https://..." />
-<button class="btn-primary" onclick="updateQRFromInput()">تحديث الرمز</button>
-</div>
-<div class="status-msg" id="qr-status"></div>
-</div>
-</section>
-</main>
+    function renderIdeas() {
+      const list = loadIdeas();
+      if (!list.length) {
+        savedIdeasEl.innerHTML = "";
+        return;
+      }
+      savedIdeasEl.innerHTML = list
+        .map((item) => {
+          const safeAuthor = escapeHtml(item.author || "طالب/ة");
+          const safeText = escapeHtml(item.text);
+          return `<div class="saved-item"><strong>${safeAuthor}</strong><span>${safeText}</span></div>`;
+        })
+        .join("");
+    }
 
-<script>
-let supportCount = 0;
-const ideas = [];
-function switchView(id, btn) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if (btn) btn.classList.add('active');
-}
-function addSupport() {
-  supportCount += 1;
-  document.getElementById('support-counter').textContent = 'الداعمون: ' + supportCount;
-}
-function addIdea(e) {
-  e.preventDefault();
-  const n = document.getElementById('idea-name'), t = document.getElementById('idea-text');
-  const name = n.value.trim(), text = t.value.trim();
-  if (!name || !text) return;
-  ideas.unshift({ name, text });
-  n.value = ''; t.value = '';
-  renderIdeas();
-}
-function escapeHtml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-function renderIdeas() {
-  const box = document.getElementById('ideas-container');
-  if (!ideas.length) {
-    box.className = 'empty-wall';
-    box.textContent = 'لا توجد مشاركات بعد — كوني أول من يشارك موهبته أو فكرته هنا.';
-    return;
-  }
-  box.className = 'notes-list';
-  box.innerHTML = ideas.map(i => '<div class="note-item"><div class="note-author">' + escapeHtml(i.name) + '</div><div>' + escapeHtml(i.text) + '</div></div>').join('');
-}
-function renderQRCode(url) {
-  const box = document.getElementById('qrcode');
-  box.innerHTML = '';
-  try {
-    new QRCode(box, { text: url, width: 176, height: 176, colorDark: '#3f0e1e', colorLight: '#fffdf9', correctLevel: QRCode.CorrectLevel.M });
-  } catch (e) { box.textContent = 'تعذّر إنشاء الرمز'; }
-}
-function updateQRFromInput() {
-  const val = document.getElementById('qr-url-input').value.trim();
-  const status = document.getElementById('qr-status');
-  if (!/^https?:\/\//.test(val)) { status.textContent = 'اكتبي رابطاً صحيحاً يبدأ بـ https:// أولاً.'; return; }
-  renderQRCode(val);
-  status.textContent = 'تم تحديث رمز الـ QR بنجاح!';
-}
-window.addEventListener('DOMContentLoaded', () => {
-  const u = location.href.split('#')[0];
-  const ok = u.startsWith('http');
-  document.getElementById('qr-url-input').value = ok ? u : '';
-  renderQRCode(ok ? u : 'https://example.com');
-});
-</script>
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = ideaInput.value.trim();
+      if (!text) return;
+
+      const list = loadIdeas();
+      list.unshift({
+        author: nameInput.value.trim(),
+        text,
+        createdAt: new Date().toISOString()
+      });
+      saveIdeas(list);
+      renderIdeas();
+
+      ideaInput.value = "";
+      statusMsg.textContent = "تمت إضافة الفكرة بنجاح!";
+      setTimeout(() => {
+        statusMsg.textContent = "";
+      }, 2500);
+    });
+
+    renderIdeas();
+  </script>
 </body>
 </html>
+
+
+
